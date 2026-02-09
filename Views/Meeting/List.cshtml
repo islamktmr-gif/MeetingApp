@@ -1,0 +1,42 @@
+@model List<Userinfo>
+    @{
+    ViewBag.Title = "Katılımcı Listesi";
+    }
+    <main class="text-center">
+
+        <h1 class="h4">Toplantı Katılımcı Listesi</h1>
+        <table class="table table-bordered">
+            <thead></thead>
+            <tr>
+                <td>Katılımcı Adı</td>
+                <td>Katılım Durumu</td>
+
+            </tr>
+            </thead>
+            <tbody>
+                @{int i=0;}
+
+                @foreach (var item in Model)
+                {
+                var className = item.WillAttend == true ? "table-success" : "table-danger";
+
+                if(item.WillAttend == true)
+                {
+                i++;
+                }
+
+                <tr class="@className">
+                    <td>@item.Name</td>
+                    <td>@(item.WillAttend == true ? "Evet" : "Hayır")</td>
+                    <td><a class="btn btn-sm btn-outline-info" href="/meeting/details/@item.Id">Detay</a></td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+        <div class="card">
+            <div class="card-body">
+                <span>Katılımcı Sayısı: @i</span>
+            </div>
+        </div>
+    </main>

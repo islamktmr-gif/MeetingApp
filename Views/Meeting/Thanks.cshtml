@@ -1,0 +1,19 @@
+@model Userinfo
+@{
+ViewBag.Title = "Başvuru Durumu";
+}
+<main class="text-center">
+    <h1 class="h4">Başvuru Durumu</h1>
+    @if(Model.WillAttend == true)
+    {
+    <p>TEŞEKKÜRLER @Model.Name Toplantıya Katılmayı Kabul Ettiniz</p>
+    <p>Toplantıyı sizinle birlikte @ViewBag.KisiSayisi kişi katılıyor</p>
+    <a class="btn btn-outline-primary btn-sm" asp-controller="Meeting" asp-action="List">Katılımcıları Listele</a>
+    }
+    else
+    {
+
+    <p>@Model.Name Toplantıya Katılmayı Reddettiniz</p>
+    <a class="btn btn-outline-success btn-sm" asp-controller="Meeting" asp-action="Aplay">Başvuru Formu</a>
+    }
+</main>

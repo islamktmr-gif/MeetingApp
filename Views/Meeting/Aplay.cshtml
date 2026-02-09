@@ -1,0 +1,28 @@
+@model Userinfo
+@{
+ViewBag.Title = "Başvuru Formu";
+}
+<h1 class="h4 text-center">Toplantı Katılım Formu</h1>
+<form method="post" asp-controller="Meeting" asp-action="Aplay">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">Email</label>
+        <input asp-for="Email" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label asp-for="Phone" class="form-label">Phone</label>
+        <input asp-for="Phone" class="form-control">
+    </div>
+    <div class="mb-3">
+        <label asp-for="WillAttend" class="form-label">Will Attend?</label>
+        <select class="form-select" asp-for="WillAttend">
+            <option value="true">Evet</option>
+            <option value="false">Hayır</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+</form>

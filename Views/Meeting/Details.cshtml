@@ -1,0 +1,19 @@
+@model Userinfo
+@{
+ViewBag.Title = "Başvuru Detayı";
+var className = (Model.WillAttend ?? false) ? "primary" : "danger";
+}
+
+<main class="text-center">
+    <h1 class="h4">Başvuru Detayı</h1>
+    <p>
+        <span class="badge text-bg-@(className)">
+            @((Model.WillAttend ?? false) ? "Toplantıya Katılacak" : "Toplantıya Katılmayacak")
+        </span>
+    </p>
+    <p>@Model.Name</p>
+    <p>@Model.Email</p>
+    <p>@Model.Phone</p>
+    <p>@(Model.WillAttend == true ? $"{Model.Name} Toplantıya Katılacak" : $"{Model.Name} Toplantıya Katılmayacak")</p>
+    <a asp-controller="Meeting" asp-action="List" class="btn btn-sm btn-outline-@(className)">Katılımcı Listesi</a>
+</main>

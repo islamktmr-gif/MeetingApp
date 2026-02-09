@@ -1,0 +1,17 @@
+@model MeetingApp.Models.Meetinginfo
+@{
+ViewBag.Title = "Başvuru Sayfası";
+Layout = "_Layout2";
+}
+<main class="text-center">
+    <h1 class="h4">@ViewBag.Mesaj</h1>
+    <p>Toplantıya Katılım Durumunuzu Bildiriniz</p>
+    <div class="card my-2">
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item">Toplantı Yeri: @Model.Location</li>
+            <li class="list-group-item">Toplantı Tarihi: @Model.Date.ToString("dd.MM.yyyy")</li>
+            <li class="list-group-item">Katılımcı Sayısı: @Model.NumberofPeople</li>
+        </ul>
+    </div>
+    <a class="btn btn-primary btn-sm" asp-controller="Meeting" asp-action="Aplay">Başvuru Yap</a>
+</main>
